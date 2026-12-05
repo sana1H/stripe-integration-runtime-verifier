@@ -1,0 +1,24 @@
+{
+  "name": "same_event_redelivery_is_idempotent",
+  "description": "The exact same event ID is delivered twice; the event and fulfilment effect must not duplicate.",
+  "events": [
+    {
+      "event": {
+        "id": "evt_same_1",
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_123",
+            "status": "succeeded"
+          }
+        }
+      },
+      "deliver": 2
+    }
+  ],
+  "expected": {
+    "status": "paid",
+    "fulfillment_count": 1,
+    "fulfillment_actions": 1
+  }
+}

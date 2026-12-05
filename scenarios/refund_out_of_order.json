@@ -1,0 +1,32 @@
+{
+  "name": "late_success_cannot_resurrect_refunded_order",
+  "description": "A full refund is observed before a delayed older success notification.",
+  "events": [
+    {
+      "id": "evt_refund_full",
+      "type": "charge.refunded",
+      "data": {
+        "object": {
+          "id": "ch_123",
+          "payment_intent": "pi_123",
+          "amount_refunded": 10000
+        }
+      }
+    },
+    {
+      "id": "evt_success_late",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "refunded",
+    "amount_refunded": 10000,
+    "fulfillment_count": 0
+  }
+}

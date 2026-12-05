@@ -1,0 +1,32 @@
+{
+  "name": "local-fastapi-demo-v07",
+  "description": "Bundled target using a local prototype HMAC; not Stripe production signing.",
+  "health": {
+    "path": "/health",
+    "expected_status": 200
+  },
+  "reset": {
+    "method": "POST",
+    "path": "/__test__/reset"
+  },
+  "webhook": {
+    "path": "/webhook",
+    "signature_header": "X-Prototype-Signature",
+    "secret": "whsec_local_prototype_only"
+  },
+  "observation": {
+    "path_template": "/orders/{order_id}",
+    "field_map": {
+      "status": "status",
+      "amount": "amount",
+      "amount_refunded": "amount_refunded",
+      "amount_remaining": "amount_remaining",
+      "dispute_status": "dispute_status",
+      "fulfillment_count": "fulfillment_count",
+      "fulfillment_actions": "fulfillment_actions"
+    }
+  },
+  "event_journal": {
+    "path": "/events"
+  }
+}

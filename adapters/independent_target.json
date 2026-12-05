@@ -1,0 +1,25 @@
+{
+  "name": "independent-merchant-target",
+  "description": "Different paths, signature header, secret and nested response schema.",
+  "health": {
+    "path": "/status",
+    "expected_status": 200
+  },
+  "reset": {
+    "method": "POST",
+    "path": "/test/clear"
+  },
+  "webhook": {
+    "path": "/hooks/payment",
+    "signature_header": "X-Merchant-Sig",
+    "secret": "independent_test_secret"
+  },
+  "observation": {
+    "path_template": "/merchant/orders/{order_id}",
+    "field_map": {
+      "status": "result.payment.state",
+      "fulfillment_count": "result.shipping.dispatches",
+      "fulfillment_actions": "result.shipping.dispatches"
+    }
+  }
+}

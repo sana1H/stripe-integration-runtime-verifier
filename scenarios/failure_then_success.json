@@ -1,0 +1,30 @@
+{
+  "name": "successful_retry_can_recover_failed_payment",
+  "description": "A subsequent success can recover a failed attempt in this deliberately defined simplified model.",
+  "events": [
+    {
+      "id": "evt_fail",
+      "type": "payment_intent.payment_failed",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "requires_payment_method"
+        }
+      }
+    },
+    {
+      "id": "evt_recovered",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "paid",
+    "fulfillment_count": 1
+  }
+}

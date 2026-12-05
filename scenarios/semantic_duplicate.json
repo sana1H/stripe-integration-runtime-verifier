@@ -1,0 +1,31 @@
+{
+  "name": "distinct_success_events_do_not_duplicate_fulfilment",
+  "description": "Two different event IDs describe success for one payment; business-side-effect idempotency must still hold.",
+  "events": [
+    {
+      "id": "evt_sem_1",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "id": "evt_sem_2",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "paid",
+    "fulfillment_count": 1,
+    "fulfillment_actions": 1
+  }
+}

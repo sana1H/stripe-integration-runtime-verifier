@@ -1,0 +1,30 @@
+{
+  "name": "late_success_does_not_resurrect_canceled_order",
+  "description": "A cancellation followed by a stale success must not transition a canceled order to paid or fulfil it.",
+  "events": [
+    {
+      "id": "evt_cancel",
+      "type": "payment_intent.canceled",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "canceled"
+        }
+      }
+    },
+    {
+      "id": "evt_after_cancel",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "canceled",
+    "fulfillment_count": 0
+  }
+}

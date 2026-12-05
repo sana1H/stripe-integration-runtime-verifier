@@ -1,0 +1,34 @@
+{
+  "name": "partial_refund_preserves_remaining_balance",
+  "description": "A partial refund updates the refunded and remaining amounts without marking the order fully refunded.",
+  "events": [
+    {
+      "id": "evt_paid_partial",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "id": "evt_partial",
+      "type": "charge.refunded",
+      "data": {
+        "object": {
+          "id": "ch_123",
+          "payment_intent": "pi_123",
+          "amount_refunded": 2500
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "partially_refunded",
+    "amount": 10000,
+    "amount_refunded": 2500,
+    "amount_remaining": 7500,
+    "fulfillment_count": 1
+  }
+}

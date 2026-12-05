@@ -1,0 +1,25 @@
+{
+  "name": "parallel_redelivery_is_safe",
+  "description": "Concurrent deliveries of one event must not create concurrent duplicate fulfilment side effects.",
+  "events": [
+    {
+      "event": {
+        "id": "evt_parallel",
+        "type": "payment_intent.succeeded",
+        "data": {
+          "object": {
+            "id": "pi_123",
+            "status": "succeeded"
+          }
+        }
+      },
+      "deliver": 6,
+      "parallel": true
+    }
+  ],
+  "expected": {
+    "status": "paid",
+    "fulfillment_count": 1,
+    "fulfillment_actions": 1
+  }
+}

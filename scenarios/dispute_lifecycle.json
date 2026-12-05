@@ -1,0 +1,42 @@
+{
+  "name": "dispute_open_then_won_restores_paid_state",
+  "description": "A dispute temporarily changes the order state; a won dispute restores the payment state.",
+  "events": [
+    {
+      "id": "evt_dispute_paid",
+      "type": "payment_intent.succeeded",
+      "data": {
+        "object": {
+          "id": "pi_123",
+          "status": "succeeded"
+        }
+      }
+    },
+    {
+      "id": "evt_dispute_open",
+      "type": "charge.dispute.created",
+      "data": {
+        "object": {
+          "id": "dp_123",
+          "payment_intent": "pi_123"
+        }
+      }
+    },
+    {
+      "id": "evt_dispute_won",
+      "type": "charge.dispute.closed",
+      "data": {
+        "object": {
+          "id": "dp_123",
+          "payment_intent": "pi_123",
+          "status": "won"
+        }
+      }
+    }
+  ],
+  "expected": {
+    "status": "paid",
+    "dispute_status": "won",
+    "fulfillment_count": 1
+  }
+}
