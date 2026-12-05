@@ -7,3 +7,5 @@ reports/*.json
 reports/*.md
 !reports/.gitkeep
 .env
+reports/*
+!reports/.gitkeep
