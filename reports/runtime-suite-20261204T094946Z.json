@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-04T09:49:46.278900+00:00",
+  "scenario_count": 2,
+  "passed_count": 2,
+  "failed_count": 0,
+  "passed": true,
+  "results": [
+    {
+      "scenario": "same_event_redelivery_is_idempotent",
+      "description": "The exact same event ID is delivered twice; the event and fulfilment effect must not duplicate.",
+      "target_url": "http://127.0.0.1:59345",
+      "adapter": "independent-merchant-target",
+      "passed": true,
+      "checks": {
+        "status": {
+          "expected": "paid",
+          "actual": "paid",
+          "passed": true
+        },
+        "fulfillment_count": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "fulfillment_actions": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "event_responses": [
+        {
+          "event_id": "evt_same_1",
+          "event_type": "payment_intent.succeeded",
+          "attempts": 1,
+          "http_status": 200,
+          "response": {
+            "accepted": true,
+            "duplicate": false
+          }
+        },
+        {
+          "event_id": "evt_same_1",
+          "event_type": "payment_intent.succeeded",
+          "attempts": 1,
+          "http_status": 200,
+          "response": {
+            "accepted": true,
+            "duplicate": true
+          }
+        }
+      ],
+      "observed_payload": {
+        "result": {
+          "payment": {
+            "state": "paid"
+          },
+          "shipping": {
+            "dispatches": 1
+          }
+        }
+      },
+      "event_journal": null
+    },
+    {
+      "scenario": "distinct_success_events_do_not_duplicate_fulfilment",
+      "description": "Two different event IDs describe success for one payment; business-side-effect idempotency must still hold.",
+      "target_url": "http://127.0.0.1:59345",
+      "adapter": "independent-merchant-target",
+      "passed": true,
+      "checks": {
+        "status": {
+          "expected": "paid",
+          "actual": "paid",
+          "passed": true
+        },
+        "fulfillment_count": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "fulfillment_actions": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "event_responses": [
+        {
+          "event_id": "evt_sem_1",
+          "event_type": "payment_intent.succeeded",
+          "attempts": 1,
+          "http_status": 200,
+          "response": {
+            "accepted": true,
+            "duplicate": false
+          }
+        },
+        {
+          "event_id": "evt_sem_2",
+          "event_type": "payment_intent.succeeded",
+          "attempts": 1,
+          "http_status": 200,
+          "response": {
+            "accepted": true,
+            "duplicate": false
+          }
+        }
+      ],
+      "observed_payload": {
+        "result": {
+          "payment": {
+            "state": "paid"
+          },
+          "shipping": {
+            "dispatches": 1
+          }
+        }
+      },
+      "event_journal": null
+    }
+  ]
+}
